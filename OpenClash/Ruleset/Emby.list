@@ -1,7 +1,6 @@
 # NAME: Emby
-# DOMAIN-SUFFIX: 2
 # TOTAL: 2
 # Terminus+
-DOMAIN-SUFFIX,zdz.plus
++.zdz.plus
 # UHD
-DOMAIN-SUFFIX,uhdnow.com
++.uhdnow.com
