@@ -83,21 +83,6 @@
 #                       配置正文
 # ============================================================
 
-# 精简分流 + 图标策略组 + DNS 防泄露
-
-# 节点锚点
-vless-options: &vless
-  type: vless
-  network: tcp
-  udp: true
-  packet-encoding: xudp
-  tls: true
-  client-fingerprint: chrome
-  skip-cert-verify: false
-
-# 以下接原配置文件……
-
-# 精简分流 + 图标策略组 + DNS 防泄露
 # 节点锚点
 vless-options: &vless
   type: vless
