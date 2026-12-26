@@ -1,0 +1,103 @@
+# 精简分流 + 图标策略组 + DNS 防泄露
+# 节点锚点
+vless-options: &vless
+  type: vless
+  network: tcp
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  client-fingerprint: chrome
+  skip-cert-verify: false
+
+# 自建节点
+proxies:
+  - name: ""
+    <<: *vless
+    server: 
+    port:
+    uuid: ""
+    servername: 
+    reality-opts:
+      public-key: ""
+      short-id: ""
+
+# Fake-IP 映射持久化
+profile:
+  store-fake-ip: true
+
+# DNS 防泄露与 Fake-IP 过滤
+dns:
+  cache-algorithm: arc
+  ipv6: false
+
+# DNS 服务器域名解析
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+# 默认解析 (通过代理)
+  nameserver:
+    - "https://8.8.8.8/dns-query#Select"
+    - "https://1.1.1.1/dns-query#Select"
+
+# 国内域名解析
+  nameserver-policy:
+    "rule-set:oc-cn-domain":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+
+# Fake-IP 过滤
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - "*"
+    - "+.lan"
+    - "+.local"
+
+# 策略组锚点
+app-options: &app {type: select, proxies: ["Select"], include-all-proxies: true}
+
+# 策略组
+proxy-groups:
+  - {name: "Select",    type: select, include-all-proxies: true, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Global.png"}
+  - {name: "AI",        <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/ChatGPT.png"}
+  - {name: "Apple",     <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Apple_1.png"}
+  - {name: "Microsoft", <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Microsoft.png"}
+  - {name: "Emby",      <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Emby.png"}
+  - {name: "Final",     type: select, proxies: ["Select", DIRECT], icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Final.png"}
+
+# 分流规则
+rules:
+  - RULE-SET,private_ip,DIRECT,no-resolve
+  - RULE-SET,private_domain,DIRECT
+  - RULE-SET,ai,AI
+  - RULE-SET,apple_cn,DIRECT
+  - RULE-SET,microsoft_cn,DIRECT
+  - RULE-SET,apple,Apple
+  - RULE-SET,microsoft,Microsoft
+  - RULE-SET,emby,Emby
+  - RULE-SET,non_cn,Select
+  - RULE-SET,oc-cn-domain,DIRECT
+  - RULE-SET,apple_ip,Apple,no-resolve
+  - RULE-SET,cn_ip,DIRECT
+  - MATCH,Final
+
+# 规则集锚点
+rule-anchor:
+  domain: &domain {type: http, interval: 86400, behavior: domain, format: mrs}
+  ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
+
+# 远程规则集
+rule-providers:
+  private_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"}
+  ai:             {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"}
+  apple_cn:       {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple@cn.mrs"}
+  microsoft_cn:   {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs"}
+  apple:          {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
+  microsoft:      {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"}
+  emby:           {type: http, behavior: classical, format: text, url: "https://raw.githubusercontent.com/Ru1za/Profiles/refs/heads/main/OpenClash/Ruleset/Emby.list"}
+  non_cn:         {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
+  oc-cn-domain:   {<<: *domain, interval: 43200, path: ./rule_provider/oc-cn-domain.mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
+
+  private_ip:     {<<: *ip, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"}
+  apple_ip:       {<<: *ip, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo-lite/geoip/apple.mrs"}
+  cn_ip:          {<<: *ip, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"}
