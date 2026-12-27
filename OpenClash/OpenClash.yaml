@@ -125,7 +125,7 @@ dns:
 
 # 国内域名解析
   nameserver-policy:
-    "rule-set:oc-cn-domain":
+    "rule-set:oc-cn-domain,apple_cn,microsoft_cn":
       - https://dns.alidns.com/dns-query
       - https://doh.pub/dns-query
 
