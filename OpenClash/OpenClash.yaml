@@ -142,7 +142,7 @@ app-options: &app {type: select, proxies: ["Select"], include-all-proxies: true}
 # 策略组
 proxy-groups:
   - {name: "Select",    type: select, include-all-proxies: true, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Global.png"}
-  - {name: "AI",        <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/ChatGPT.png"}
+  - {name: "AI",        <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Claude.png"}
   - {name: "Apple",     <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Apple_1.png"}
   - {name: "Microsoft", <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Microsoft.png"}
   - {name: "Emby",      <<: *app, icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Emby.png"}
