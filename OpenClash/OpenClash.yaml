@@ -177,7 +177,7 @@ rule-providers:
   microsoft_cn:   {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs"}
   apple:          {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"}
   microsoft:      {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"}
-  emby:           {type: http, behavior: classical, format: text, url: "https://raw.githubusercontent.com/Ru1za/Profiles/refs/heads/main/OpenClash/Ruleset/Emby.list"}
+  emby:           {<<: *domain, format: text, url: "https://raw.githubusercontent.com/Ru1za/Profiles/refs/heads/main/OpenClash/Ruleset/Emby.list"}
   non_cn:         {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"}
   oc-cn-domain:   {<<: *domain, interval: 43200, path: ./rule_provider/oc-cn-domain.mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"}
 
