@@ -1,10 +1,9 @@
 # NAME: Emby
-# TOTAL: 6
+# TOTAL: 3
+
 # UHD
-uhdnow.com
-*.uhdnow.com
++.uhdnow.com
+
 # SNTP
-sntp.uk
-*.sntp.uk
-cn2gias.uk
-*.cn2gias.uk
++.sntp.uk
++.cn2gias.uk
