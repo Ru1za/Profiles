@@ -44,7 +44,7 @@
 # URL Test 切换灵敏度     : 禁用
 # 测速间隔修改            : 禁用
 # 测速地址修改            : 禁用
-# GitHub 地址代理         : https://fastly.jsdelivr.net/
+# GitHub 地址代理         : 禁用
 # 日志等级覆写            : 禁用
 
 # [DNS 设置]
