@@ -1,11 +1,13 @@
 # NAME: Emby
-# DOMAIN-SUFFIX: 4
-# TOTAL: 4
-# Terminus+
-DOMAIN-SUFFIX,zdz.plus
-# SNTP 
-DOMAIN-SUFFIX,cn2gias.uk
-DOMAIN-SUFFIX,array2026.cc
+# DOMAIN-SUFFIX: 6
+# TOTAL:6
 # UHD
 DOMAIN-SUFFIX,uhdnow.com
-
+DOMAIN-SUFFIX,uhdgo.com
+# SNTP 
+DOMAIN-SUFFIX,sntp.uk
+DOMAIN-SUFFIX,cn2gias.uk
+# YUCHU
+DOMAIN-SUFFIX,yuchu.tv
+# Terminus+
+DOMAIN-SUFFIX,zdz.plus
