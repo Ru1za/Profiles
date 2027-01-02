@@ -1,8 +1,10 @@
 # NAME: Emby
-# TOTAL: 4
+# TOTAL: 5
 # UHD
 +.uhdnow.com
 +.uhdgo.com
 # SNTP
 +.sntp.uk
 +.cn2gias.uk
+# 予初
++.yuchu.tv
